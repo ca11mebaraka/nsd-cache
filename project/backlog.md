@@ -10,7 +10,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: —
-    Status: REVIEW
+    Status: DONE
 
     Context: MASTER_TASK.md и текущий каталог
     Objective: Требования, проектное пространство и ADR
@@ -35,7 +35,7 @@
     Reviewer: Lead
     Priority: P0
     Dependencies: NC-001, повтор после реализации
-    Status: REVIEW
+    Status: DONE
 
     Context: ADR, дифф, результаты тестов и матрица
     Objective: Независимая оценка архитектуры и реализации
@@ -60,7 +60,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-001
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: ADR-0002/0005, нормализованная запись и окно
     Objective: Внутренний контракт источника и mock
@@ -85,7 +85,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-001
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: ADR-0003/0004, типы записи
     Objective: SQLite, миграции и проекции
@@ -110,7 +110,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-003, NC-004A
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: ADR-0005/0006, интерфейсы Source и Storage
     Objective: Full, incremental, recovery и удаления
@@ -135,7 +135,7 @@
     Reviewer: Independent Reviewer
     Priority: P1
     Dependencies: NC-004B, NC-006
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: Контракты Storage, Engine и локальной безопасности
     Objective: REST, CLI и планировщик
@@ -160,7 +160,7 @@
     Reviewer: Independent Reviewer
     Priority: P1
     Dependencies: NC-005
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: Статусы, события и документация интерфейсов
     Objective: Наблюдаемость
@@ -185,7 +185,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-004A
-    Status: IN_PROGRESS
+    Status: BLOCKED
 
     Context: ADR-0007/0008 и интерфейсы хранилища
     Objective: Аутентификация, DPAPI, backup и restore
@@ -210,7 +210,7 @@
     Reviewer: Independent Reviewer
     Priority: P1
     Dependencies: NC-005
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: REST API и UX-маршруты
     Objective: React Admin UI
@@ -235,7 +235,7 @@
     Reviewer: Independent Reviewer
     Priority: P1
     Dependencies: NC-001, NC-005, NC-006, NC-007
-    Status: REVIEW
+    Status: DONE
 
     Context: Рабочие команды, примеры и отчёты
     Objective: Документация для оператора, разработчика и сопровождения
@@ -260,7 +260,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-003–NC-007
-    Status: IN_PROGRESS
+    Status: DONE
 
     Context: Тестовая стратегия и матрица
     Objective: Контрактные, интеграционные, негативные и E2E-проверки
@@ -310,7 +310,7 @@
     Reviewer: Independent Reviewer
     Priority: P2
     Dependencies: NC-005
-    Status: READY
+    Status: BLOCKED
 
     Context: REST, синтетический набор и local token
     Objective: Локальные интеграции потребителей
@@ -335,7 +335,7 @@
     Reviewer: Independent Reviewer
     Priority: P0
     Dependencies: NC-002, NC-008, NC-009, NC-011; для боевой приёмки NC-010 и Windows 11
-    Status: READY
+    Status: BLOCKED
 
     Context: Все свидетельства, целевая среда и локальный набор зависимостей
     Objective: Финальные гейты, поставка и эксплуатационная приёмка
@@ -351,3 +351,7 @@
     Acceptance Criteria: Выполнены проверяемые задачи целевого профиля поставки
     Required Tests: Локальная сборка и clean install Windows со штатной учётной записью
     Definition of Done: В отчёте явно указаны пропуски и blockers
+
+NC-006 закрывается после запуска DPAPI и Windows-ветвей блокировки и восстановления. Linux-реализация принята.
+NC-011 закрывается после запуска PowerShell-примера на целевой платформе. Python и Node.js проверены.
+NC-012 закрывается после эксплуатационной приёмки. Независимое ревью и локальные гейты пройдены.
