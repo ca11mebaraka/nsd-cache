@@ -43,6 +43,7 @@ npm --prefix frontend run build
 
 ## Документация
 
+- [Передача проекта локальной модели](HANDOVER.md) и [инструкции для агента](AGENTS.md)
 - [Архитектура](docs/architecture/00-overview.md) и [решения ADR](docs/adr/)
 - [Требования и критерии приёмки](docs/requirements/traceability.md)
 - [Справочник API](docs/api/reference.md) и [примеры клиентов](examples/)
