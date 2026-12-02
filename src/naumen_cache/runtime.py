@@ -32,8 +32,13 @@ class Audit:
             try:
                 if self.path.is_file() and self.path.stat().st_size >= 1_048_576:
                     self.path.replace(self.path.with_suffix(".1.log"))
-                with self.path.open("a", encoding="utf-8") as file:
-                    file.write(line + "\n")
+                with self.path.open("a+b") as file:
+                    file.seek(0, 2)
+                    if file.tell():
+                        file.seek(-1, 2)
+                        if file.read(1) != b"\n":
+                            file.write(b"\n")
+                    file.write((line + "\n").encode())
             except OSError:
                 logger.warning('{"event":"audit.write_failed"}')
 

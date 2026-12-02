@@ -105,7 +105,7 @@ def print_json(result: Any) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     config = Config(
-        args.data_dir.resolve(),
+        args.data_dir.absolute(),
         source=getattr(args, "source", "none"),
         web_dir=getattr(args, "web_dir", None),
     )
