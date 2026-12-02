@@ -21,7 +21,7 @@ try {
         $requirements = Join-Path $out 'runtime-requirements.txt'
         uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file $requirements
         if ($LASTEXITCODE -ne 0) { throw 'requirements export failed' }
-        python -m pip download --only-binary=:all: --require-hashes --dest $out -r $requirements
+        py -3.12 -m pip download --only-binary=:all: --require-hashes --dest $out -r $requirements
         if ($LASTEXITCODE -ne 0) { throw 'wheel download failed' }
         Copy-Item scripts/install.ps1 $out
     } finally {

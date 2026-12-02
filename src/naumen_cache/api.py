@@ -96,7 +96,8 @@ def objects(
     }
 
 
-@router.get("/entities/{entity}/objects/{object_id}")
+@router.get("/entities/{entity}/object")
+@router.get("/entities/{entity}/objects/{object_id:path}")
 def object_by_id(entity: str, object_id: str, runtime: Authorized) -> dict[str, Any]:
     item = runtime.storage.get_object(entity, object_id)
     if item is None:
@@ -118,11 +119,9 @@ def synchronize(body: SyncRequest, runtime: Authorized) -> dict[str, str]:
         raise HTTPException(404, "entity not found in source")
     if body.mode == "incremental" and not source.capabilities.incremental:
         raise HTTPException(409, "source does not support incremental sync")
-    conflict = runtime.validate_submission(body.entity, body.mode, body.restart)
+    conflict = runtime.submit(body.entity, body.mode, restart=body.restart)
     if conflict is not None:
         raise HTTPException(409, conflict)
-    if not runtime.submit(body.entity, body.mode, restart=body.restart):
-        raise HTTPException(409, "a synchronization is in progress")
     return {"status": "accepted"}
 
 

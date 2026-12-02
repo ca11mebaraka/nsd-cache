@@ -41,13 +41,13 @@ class Audit:
         with self.lock:
             if not self.path.is_file():
                 return []
-            with self.path.open(encoding="utf-8") as file:
+            with self.path.open("rb") as file:
                 lines = deque(file, maxlen=100)
         records: list[dict[str, Any]] = []
         for line in reversed(lines):
             try:
                 entry = json.loads(line)
-            except json.JSONDecodeError:
+            except (UnicodeDecodeError, json.JSONDecodeError):
                 logger.warning('{"event":"audit.invalid_entry"}')
                 continue
             if isinstance(entry, dict):
@@ -98,16 +98,19 @@ class Runtime:
         with self.jobs_lock:
             return self.job is not None and not self.job.done()
 
-    def submit(self, entity: str, mode: Mode, *, restart: bool = False) -> bool:
+    def submit(self, entity: str, mode: Mode, *, restart: bool = False) -> str | None:
         with self.jobs_lock:
             if self.engine is None or self.closed.is_set():
-                return False
+                return "synchronization is not available"
             if self.job is not None and not self.job.done():
-                return False
+                return "a synchronization is in progress"
+            conflict = self._validate_submission(entity, mode, restart)
+            if conflict is not None:
+                return conflict
             self.job = self.jobs.submit(self._run, entity, mode, restart)
-            return True
+            return None
 
-    def validate_submission(self, entity: str, mode: Mode, restart: bool) -> str | None:
+    def _validate_submission(self, entity: str, mode: Mode, restart: bool) -> str | None:
         if self.source is None:
             return "source is disabled"
         pending = self.storage.pending_run(entity, self.source.identity)
@@ -167,7 +170,7 @@ class Runtime:
                 mode = "full"
             if self.closed.is_set():
                 break
-            if self.submit(entity, mode):
+            if self.submit(entity, mode) is None:
                 with self.jobs_lock:
                     job = self.job
                 if job is not None:
